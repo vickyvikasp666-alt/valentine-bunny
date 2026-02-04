@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 350px;
+  position: relative;
+}
+
+h1 {
+  color: #ff4d6d;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #ddd;
+  position: absolute;
+  left: 30px;
+  top: 140px;
+  transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO FILE -->
+<audio id="bgMusic">
+  <source src="https://dl.dropboxusercontent.com/scl/fi/4u9f0n3yq8j3qk8h8p7rc/Chura-Liya-Hai-Tumne.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>Bunny, will you be my Valentine? 💖</h1>
+  <button class="yes" onclick="yesClick()">Yes ❤️</button>
+  <button class="no" id="noBtn">No 😜</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const card = document.querySelector(".card");
+const music = document.getElementById("bgMusic");
+
+function moveButton() {
+  const maxX = card.clientWidth - noBtn.offsetWidth;
+  const maxY = card.clientHeight - noBtn.offsetHeight;
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function yesClick() {
+  music.play();
+
+  document.body.innerHTML = `
+  <div style="
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#ff4d6d;
+    color:white;
+    text-align:center;
+    padding:20px;">
+    
+    <h1>Yayyy Bunny! 💕 I knew it!</h1>
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+         style="width:260px; margin-top:20px; border-radius:20px;">
+         
+    <p style="margin-top:20px; font-size:18px;">
+      You are not just my Valentine, you are my best friend ❤️
+    </p>
+  </div>`;
+}
+</script>
+
+</body>
+</html>
